@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="360" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#132a3e"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="60" y1="60" x2="300" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="360" rx="28" fill="url(#bgGrad)"/>
+  <circle cx="180" cy="180" r="142" stroke="url(#tealGrad)" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <circle cx="180" cy="180" r="112" fill="#111c30" stroke="#2dd4bf" stroke-opacity="0.4" stroke-width="2"/>
+  <!-- Stylized Portrait Silhouette -->
+  <path d="M104 282C112 232 142 212 180 212C218 212 248 232 256 282" fill="#1e293b" stroke="url(#tealGrad)" stroke-width="2.5"/>
+  <circle cx="180" cy="144" r="44" fill="#1e293b" stroke="url(#tealGrad)" stroke-width="2.5"/>
+  <!-- Hair / Glasses Tech Accent -->
+  <path d="M138 134C142 104 164 94 184 96C208 98 222 114 222 134" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round"/>
+  <rect x="150" y="136" width="24" height="15" rx="4" stroke="#fbbf24" stroke-width="2"/>
+  <rect x="186" y="136" width="24" height="15" rx="4" stroke="#fbbf24" stroke-width="2"/>
+  <line x1="174" y1="143" x2="186" y2="143" stroke="#fbbf24" stroke-width="2"/>
+  <!-- Monogram Tag -->
+  <rect x="108" y="294" width="144" height="32" rx="16" fill="#0b1322" stroke="#2dd4bf" stroke-opacity="0.6"/>
+  <text x="180" y="315" text-anchor="middle" fill="#2dd4bf" font-family="monospace" font-size="13" font-weight="700">AMIR ARMAN · UTeM</text>
+</svg>

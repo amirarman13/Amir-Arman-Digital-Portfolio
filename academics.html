@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academics · Amir Arman</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="section-eyebrow">Academic History</span>
+        <h1>Education &amp; Technical Skills</h1>
+        <p>My academic background at UTeM and previous institutions, along with the core technologies I work with.</p>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Education</span>
+          <h2>Academic Timeline</h2>
+        </div>
+      </div>
+      <div class="timeline" id="academicTimeline"></div>
+    </section>
+
+    <section class="section container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Toolkit</span>
+          <h2>Technical Skills</h2>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3 class="text-accent">Mobile Development</h3>
+          <div class="tag-list" style="margin-top:12px;">
+            <span class="tag">Android Studio</span>
+            <span class="tag">Kotlin</span>
+            <span class="tag">Java</span>
+            <span class="tag">Material Design</span>
+            <span class="tag">SQLite / Local Storage</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="text-accent">Web Development</h3>
+          <div class="tag-list" style="margin-top:12px;">
+            <span class="tag">Laravel / PHP</span>
+            <span class="tag">Laravel Herd</span>
+            <span class="tag">HTML5 &amp; CSS3</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">MySQL</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="text-accent">Tools &amp; Workflow</h3>
+          <div class="tag-list" style="margin-top:12px;">
+            <span class="tag">VS Code</span>
+            <span class="tag">Git &amp; GitHub</span>
+            <span class="tag">Docker</span>
+            <span class="tag">UI Prototyping</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      document.getElementById("academicTimeline").innerHTML = window.PORTFOLIO_DATA.academics.map(item => `
+        <article class="card timeline-item">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+            <div>
+              <span class="badge">${item.period} · ${item.status}</span>
+              <h3 style="margin-top:8px;">${item.institution}</h3>
+              <p class="text-accent" style="font-weight:600;margin-top:4px;">${item.program}</p>
+            </div>
+            <span class="tag">${item.gpa}</span>
+          </div>
+
+          <ul style="padding-left:20px;margin-top:12px;color:var(--text-secondary);display:grid;gap:6px;font-size:0.92rem;">
+            ${item.highlights.map(h => `<li>${h}</li>`).join("")}
+          </ul>
+
+          <div class="tag-list" style="margin-top:14px;">
+            ${item.courses.map(c => `<span class="tag">${c}</span>`).join("")}
+          </div>
+        </article>
+      `).join("");
+    })();
+  </script>
+</body>
+</html>

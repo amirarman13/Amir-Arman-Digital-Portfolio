@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects · Amir Arman</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="section-eyebrow">Work Produced</span>
+        <h1>Projects</h1>
+        <p>Selected projects from my studies at UTeM, previous institutions, and freelance work.</p>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="filter-bar">
+        <div class="tab-group" id="projectFilters" role="tablist" aria-label="Filter projects">
+          <button class="tab-btn active" data-filter="all">All</button>
+          <button class="tab-btn" data-filter="mobile">Mobile</button>
+          <button class="tab-btn" data-filter="web">Web &amp; AI</button>
+          <button class="tab-btn" data-filter="previous">Previous</button>
+          <button class="tab-btn" data-filter="freelance">Freelance</button>
+        </div>
+
+        <input type="search" id="projectSearch" class="input-field" style="width:240px;" placeholder="Search projects..." aria-label="Search projects" />
+      </div>
+
+      <div class="grid-2" id="projectsContainer"></div>
+    </section>
+  </main>
+
+  <!-- Project Details Modal -->
+  <div class="modal-backdrop" id="projectModalBackdrop" role="dialog" aria-modal="true" aria-label="Project Details">
+    <div class="modal-panel" id="projectModalContent"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const DATA = window.PORTFOLIO_DATA;
+      let activeFilter = "all";
+
+      function renderProjects() {
+        const q = document.getElementById("projectSearch").value.trim().toLowerCase();
+        const container = document.getElementById("projectsContainer");
+        const filtered = DATA.projects.filter(p => {
+          const matchCat = activeFilter === "all" || p.category === activeFilter;
+          const matchQuery = !q ||
+            p.title.toLowerCase().includes(q) ||
+            p.summary.toLowerCase().includes(q) ||
+            p.stack.some(s => s.toLowerCase().includes(q));
+          return matchCat && matchQuery;
+        });
+
+        if (!filtered.length) {
+          container.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;padding:36px;"><p class="text-muted">No matching projects found.</p></div>`;
+          return;
+        }
+
+        container.innerHTML = filtered.map(p => `
+          <article class="card card-interactive" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+                <span class="badge">${p.categoryLabel}</span>
+                <span class="mono text-muted" style="font-size:0.78rem;">${p.year}</span>
+              </div>
+              <h3>${p.title}</h3>
+              <p class="text-muted" style="font-size:0.92rem;margin-top:8px;">${p.summary}</p>
+            </div>
+            <div>
+              <div class="tag-list" style="margin-bottom:14px;">
+                ${p.stack.map(s => `<span class="tag">${s}</span>`).join("")}
+              </div>
+              <button class="btn btn-secondary" style="width:100%;" onclick="openProjectModal('${p.id}')">View Project Details →</button>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      window.openProjectModal = function (id) {
+        const p = DATA.projects.find(item => item.id === id);
+        if (!p) return;
+        document.getElementById("projectModalContent").innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+            <div>
+              <span class="badge">${p.categoryLabel}</span>
+              <h2 style="margin-top:8px;">${p.title}</h2>
+              <p class="mono text-muted" style="font-size:0.8rem;margin-top:4px;">${p.role} · ${p.year}</p>
+            </div>
+            <button class="icon-btn" onclick="closeProjectModal()" aria-label="Close">✕</button>
+          </div>
+          <p class="text-muted" style="margin-top:16px;">${p.details}</p>
+          <div class="card" style="padding:14px;margin:16px 0;background:var(--bg-secondary);">
+            <h4 class="text-accent">Highlights</h4>
+            <ul style="padding-left:18px;margin-top:8px;color:var(--text-secondary);font-size:0.9rem;display:grid;gap:5px;">
+              ${p.outcomes.map(o => `<li>${o}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="tag-list">${p.stack.map(s => `<span class="tag">${s}</span>`).join("")}</div>
+        `;
+        document.getElementById("projectModalBackdrop").classList.add("open");
+      };
+
+      window.closeProjectModal = function () {
+        document.getElementById("projectModalBackdrop").classList.remove("open");
+      };
+
+      document.getElementById("projectModalBackdrop").addEventListener("click", (e) => {
+        if (e.target.id === "projectModalBackdrop") window.closeProjectModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") window.closeProjectModal();
+      });
+
+      document.querySelectorAll("#projectFilters .tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#projectFilters .tab-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeFilter = btn.dataset.filter;
+          renderProjects();
+        });
+      });
+      document.getElementById("projectSearch").addEventListener("input", renderProjects);
+
+      renderProjects();
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("project")) {
+        setTimeout(() => window.openProjectModal(params.get("project")), 80);
+      }
+    })();
+  </script>
+</body>
+</html>

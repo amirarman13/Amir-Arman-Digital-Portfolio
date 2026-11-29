@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact · Amir Arman</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="section-eyebrow">Contact</span>
+        <h1>Get In Touch</h1>
+        <p>Available for software development, mobile, and web internship opportunities.</p>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="grid-2" style="align-items:start;">
+        <div class="card">
+          <span class="badge"><span class="pulse-dot"></span> Open for Internship</span>
+          <h2 style="margin-top:12px;">Muhammad Amir Arman Bin Effendi</h2>
+          <p class="text-muted" style="margin-top:4px;">Universiti Teknikal Malaysia Melaka (UTeM)</p>
+
+          <div style="display:grid;gap:12px;margin-top:20px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:8px;background:var(--bg-secondary);border:1px solid var(--border-subtle);gap:10px;flex-wrap:wrap;">
+              <div>
+                <div class="mono text-muted" style="font-size:0.72rem;">EMAIL</div>
+                <div style="font-weight:600;">armxnlee19@gmail.com</div>
+              </div>
+              <button class="btn btn-secondary" style="min-height:36px;padding:4px 12px;font-size:0.82rem;" onclick="window.copyEmail()">Copy</button>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:8px;background:var(--bg-secondary);border:1px solid var(--border-subtle);gap:10px;flex-wrap:wrap;">
+              <div>
+                <div class="mono text-muted" style="font-size:0.72rem;">PHONE</div>
+                <div style="font-weight:600;"><a href="tel:0179599142">0179599142</a></div>
+              </div>
+              <button class="btn btn-secondary" style="min-height:36px;padding:4px 12px;font-size:0.82rem;" onclick="window.copyPhone()">Copy</button>
+            </div>
+
+            <div style="padding:12px;border-radius:8px;background:var(--bg-secondary);border:1px solid var(--border-subtle);">
+              <div class="mono text-muted" style="font-size:0.72rem;">LOCATION</div>
+              <div style="font-weight:600;">Melaka, Malaysia</div>
+            </div>
+
+            <div style="padding:12px;border-radius:8px;background:var(--bg-secondary);border:1px solid var(--border-subtle);">
+              <div class="mono text-muted" style="font-size:0.72rem;">ROLES OF INTEREST</div>
+              <div class="tag-list" style="margin-top:6px;">
+                <span class="tag">Software Developer Intern</span>
+                <span class="tag">Android Developer Intern</span>
+                <span class="tag">Full-Stack Web Intern</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Send a Message</h2>
+          <p class="text-muted" style="font-size:0.9rem;margin-top:4px;margin-bottom:18px;">
+            Fill out the form below to send an inquiry directly to my email.
+          </p>
+
+          <form id="contactForm" novalidate style="display:grid;gap:14px;">
+            <div>
+              <label for="senderName" style="display:block;font-weight:600;font-size:0.88rem;margin-bottom:6px;">Name / Company</label>
+              <input id="senderName" type="text" class="input-field" placeholder="Your name or organization" required />
+              <div id="nameHint" class="field-hint"></div>
+            </div>
+
+            <div>
+              <label for="senderEmail" style="display:block;font-weight:600;font-size:0.88rem;margin-bottom:6px;">Email</label>
+              <input id="senderEmail" type="email" class="input-field" placeholder="you@company.com" required />
+              <div id="emailHint" class="field-hint"></div>
+            </div>
+
+            <div>
+              <label for="inquiryType" style="display:block;font-weight:600;font-size:0.88rem;margin-bottom:6px;">Subject</label>
+              <select id="inquiryType" class="select-field">
+                <option value="Internship Opportunity">Internship / Industrial Training</option>
+                <option value="Freelance Project">Freelance Web or Mobile Work</option>
+                <option value="General Inquiry">General Inquiry</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="senderMsg" style="display:block;font-weight:600;font-size:0.88rem;margin-bottom:6px;">Message</label>
+              <textarea id="senderMsg" rows="4" class="textarea-field" placeholder="Write your message..." required></textarea>
+              <div id="msgHint" class="field-hint"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">Send Message →</button>
+          </form>
+
+          <div id="formSuccessBox" style="display:none;margin-top:16px;padding:14px;border-radius:10px;background:var(--accent-primary-dim);border:1px solid var(--border-strong);">
+            <strong class="text-accent">Ready to send!</strong>
+            <p class="text-muted" style="font-size:0.88rem;margin-top:4px;" id="formSuccessSummary"></p>
+            <a id="mailtoFallbackLink" href="mailto:armxnlee19@gmail.com" class="btn btn-primary" style="margin-top:10px;min-height:38px;font-size:0.84rem;">Open Email App</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const nameEl = document.getElementById("senderName");
+      const emailEl = document.getElementById("senderEmail");
+      const msgEl = document.getElementById("senderMsg");
+
+      document.getElementById("contactForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = nameEl.value.trim();
+        const email = emailEl.value.trim();
+        const msg = msgEl.value.trim();
+
+        const validName = name.length >= 2;
+        const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        const validMsg = msg.length >= 10;
+
+        document.getElementById("nameHint").textContent = validName ? "" : "Please enter your name.";
+        document.getElementById("nameHint").className = "field-hint " + (validName ? "" : "error");
+
+        document.getElementById("emailHint").textContent = validEmail ? "" : "Please enter a valid email address.";
+        document.getElementById("emailHint").className = "field-hint " + (validEmail ? "" : "error");
+
+        document.getElementById("msgHint").textContent = validMsg ? "" : "Please enter at least 10 characters.";
+        document.getElementById("msgHint").className = "field-hint " + (validMsg ? "" : "error");
+
+        if (!validName || !validEmail || !validMsg) return;
+
+        const subject = encodeURIComponent(`[Internship Portfolio] ${document.getElementById("inquiryType").value} — ${name}`);
+        const body = encodeURIComponent(`${msg}\n\nFrom: ${name} (${email})`);
+        document.getElementById("mailtoFallbackLink").href = `mailto:armxnlee19@gmail.com?subject=${subject}&body=${body}`;
+        document.getElementById("formSuccessSummary").textContent = `Message prepared for ${name}. Click below to open your email client.`;
+        document.getElementById("formSuccessBox").style.display = "block";
+        window.showToast("Message ready to send");
+      });
+    })();
+  </script>
+</body>
+</html>
