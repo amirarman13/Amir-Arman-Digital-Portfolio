@@ -125,13 +125,13 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "bengkel2-workshop",
-      title: "Workshop II (Bengkel 2) Web System",
+      title: "Workshop 2: AI-Powered Resource Sharing for Small and Medium Enterprise (SME)",
       category: "web",
       categoryLabel: "UTeM · Full-Stack Web",
       year: "2026",
       role: "Full-Stack Developer",
       stack: ["Laravel / PHP", "Laravel Herd", "MySQL", "Blade / CSS"],
-      summary: "A multi-role web application developed for UTeM Workshop II with authentication, dashboards, and CRUD workflows.",
+      summary: "A web-based, AI-powered resource-sharing platform designed to utilising digital tools to drive green technology adoption, energy efficiency, and operational cost reduction.",
       details: "Built to replace manual record tracking with a structured web portal supporting user roles, validated forms, and clean database-backed tables.",
       outcomes: [
         "Role-based navigation and dashboard views",
@@ -157,7 +157,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "looksmax-gym",
-      title: "LooksMax Gym Management System",
+      title: "Workshop 1: LooksMax Gym Management System",
       category: "desktop",
       categoryLabel: "UTeM · Desktop & Database",
       year: "2025",
