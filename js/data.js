@@ -227,6 +227,8 @@ window.PORTFOLIO_DATA = {
       { id: "java", name: "Java", note: "Used for Android apps and coursework." },
       { id: "python", name: "Python", note: "Used for scripting and lab work." }
     ],
+    programmingAlso: ["Kotlin", "PHP", "Laravel", "HTML5 & CSS3", "JavaScript", "MySQL", "SQLite / Local Storage"],
+    toolsAlso: ["Laravel Herd", "Git & GitHub", "Docker", "Material Design", "UI Prototyping"],
     tools: [
       { id: "vscode", name: "Visual Studio Code", note: "Code editor for day-to-day development." },
       { id: "android-studio", name: "Android Studio", note: "Used to build native Android apps." },

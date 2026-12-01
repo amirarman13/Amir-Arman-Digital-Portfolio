@@ -643,6 +643,22 @@ main {
   background: var(--text-muted);
 }
 
+.skill-also {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.skill-also-label {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
 .skill-group .card {
   height: 100%;
 }

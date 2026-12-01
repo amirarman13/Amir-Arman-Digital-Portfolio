@@ -45,6 +45,7 @@
         </div>
       </div>
       <div class="skill-group" id="programmingGrid"></div>
+      <div class="skill-also" id="programmingAlso"></div>
     </section>
 
     <section class="section container">
@@ -56,47 +57,7 @@
         </div>
       </div>
       <div class="skill-group" id="toolsGrid"></div>
-    </section>
-
-    <section class="section container">
-      <div class="section-header">
-        <div>
-          <span class="section-eyebrow">Toolkit</span>
-          <h2>Technical Skills</h2>
-        </div>
-      </div>
-
-      <div class="grid-3">
-        <div class="card">
-          <h3 class="text-accent">Mobile Development</h3>
-          <div class="tag-list" style="margin-top:12px;">
-            <span class="tag">Android Studio</span>
-            <span class="tag">Kotlin</span>
-            <span class="tag">Java</span>
-            <span class="tag">Material Design</span>
-            <span class="tag">SQLite / Local Storage</span>
-          </div>
-        </div>
-        <div class="card">
-          <h3 class="text-accent">Web Development</h3>
-          <div class="tag-list" style="margin-top:12px;">
-            <span class="tag">Laravel / PHP</span>
-            <span class="tag">Laravel Herd</span>
-            <span class="tag">HTML5 &amp; CSS3</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">MySQL</span>
-          </div>
-        </div>
-        <div class="card">
-          <h3 class="text-accent">Tools &amp; Workflow</h3>
-          <div class="tag-list" style="margin-top:12px;">
-            <span class="tag">VS Code</span>
-            <span class="tag">Git &amp; GitHub</span>
-            <span class="tag">Docker</span>
-            <span class="tag">UI Prototyping</span>
-          </div>
-        </div>
-      </div>
+      <div class="skill-also" id="toolsAlso"></div>
     </section>
   </main>
 
@@ -140,6 +101,13 @@
 
       document.getElementById("programmingGrid").innerHTML = simple(S.programming);
       document.getElementById("toolsGrid").innerHTML = simple(S.tools);
+
+      const also = (items) => `
+        <span class="skill-also-label">Also worked with</span>
+        <div class="tag-list">${items.map(t => `<span class="tag">${t}</span>`).join("")}</div>`;
+
+      document.getElementById("programmingAlso").innerHTML = also(S.programmingAlso);
+      document.getElementById("toolsAlso").innerHTML = also(S.toolsAlso);
     })();
   </script>
 </body>
