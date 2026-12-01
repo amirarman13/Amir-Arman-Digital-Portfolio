@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skills · Amir Arman</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="section-eyebrow">What I Bring</span>
+        <h1>Skills</h1>
+        <p>Languages I speak, software I use every day, and the programming languages and tools I build with.</p>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Communication</span>
+          <h2>Languages</h2>
+        </div>
+      </div>
+      <div class="skill-group" id="languagesGrid"></div>
+    </section>
+
+    <section class="section container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Software Applications</span>
+          <h2>Software I Use</h2>
+        </div>
+      </div>
+      <div class="skill-group" id="softwareGrid"></div>
+    </section>
+
+    <section class="section container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Programming</span>
+          <h2>Programming Languages</h2>
+          <p class="text-muted" style="margin-top:6px;">I am good at these.</p>
+        </div>
+      </div>
+      <div class="skill-group" id="programmingGrid"></div>
+    </section>
+
+    <section class="section container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Development</span>
+          <h2>Development Tools</h2>
+          <p class="text-muted" style="margin-top:6px;">I excel at these.</p>
+        </div>
+      </div>
+      <div class="skill-group" id="toolsGrid"></div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const S = window.PORTFOLIO_DATA.skillsPage;
+
+      /* Shows assets/logos/<id>.svg when the file exists, otherwise a clean text mark. */
+      function logo(item) {
+        return `
+          <span class="skill-logo" aria-hidden="true">
+            <span class="skill-mono">${item.mono}</span>
+            <img src="assets/logos/${item.id}.svg" alt=""
+                 onload="this.parentNode.classList.add('has-img')"
+                 onerror="this.remove()" />
+          </span>`;
+      }
+
+      function head(item, level) {
+        return `
+          <div class="skill-head">
+            ${logo(item)}
+            <div>
+              <div class="skill-name">${item.name}</div>
+              ${level ? `<div class="skill-level">${level}</div>` : ""}
+            </div>
+          </div>`;
+      }
+
+      document.getElementById("languagesGrid").innerHTML = S.languages.map(l => `
+        <article class="card skill-card">
+          ${head(l, l.level)}
+          <ul class="skill-points">${l.points.map(p => `<li>${p}</li>`).join("")}</ul>
+        </article>
+      `).join("");
+
+      document.getElementById("softwareGrid").innerHTML = S.software.map(a => `
+        <article class="card skill-card">
+          ${head(a)}
+          <p class="skill-note">${a.note}</p>
+          <div class="tag-list">${a.includes.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+        </article>
+      `).join("");
+
+      const simple = (items) => items.map(i => `
+        <article class="card skill-card">
+          ${head(i)}
+          <p class="skill-note">${i.note}</p>
+        </article>
+      `).join("");
+
+      document.getElementById("programmingGrid").innerHTML = simple(S.programming);
+      document.getElementById("toolsGrid").innerHTML = simple(S.tools);
+    })();
+  </script>
+</body>
+</html>

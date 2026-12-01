@@ -190,10 +190,55 @@ window.PORTFOLIO_DATA = {
     }
   ],
 
+  skillsPage: {
+    languages: [
+      {
+        id: "malay", mono: "BM", name: "Malay", level: "Native speaker",
+        points: ["Native language", "Comfortable speaking with people in everyday and formal settings"]
+      },
+      {
+        id: "english", mono: "EN", name: "English", level: "MUET Band 3.5",
+        points: ["Good speaking skills and easy to interact with", "A grade in every English subject at UTeM"]
+      },
+      {
+        id: "german", mono: "DE", name: "German", level: "Grade A",
+        points: ["Taken as an elective subject at UTeM", "Achieved an A"]
+      }
+    ],
+    software: [
+      {
+        id: "microsoft-office", mono: "MS", name: "Microsoft Office",
+        note: "Confident with the full Office suite.",
+        includes: ["Word", "Excel", "PowerPoint", "Outlook"]
+      },
+      {
+        id: "google", mono: "G", name: "Google Products",
+        note: "Everyday use of Google's apps for documents, mail, and collaboration.",
+        includes: ["Docs", "Sheets", "Slides", "Drive", "Gmail"]
+      },
+      {
+        id: "apple", mono: "AP", name: "Apple Products",
+        note: "Comfortable working across Apple devices and software.",
+        includes: ["macOS", "iOS"]
+      }
+    ],
+    programming: [
+      { id: "cpp", mono: "C++", name: "C++", note: "Used for the LooksMax Gym Management System." },
+      { id: "java", mono: "J", name: "Java", note: "Used for Android apps and coursework." },
+      { id: "python", mono: "Py", name: "Python", note: "Used for scripting and lab work." }
+    ],
+    tools: [
+      { id: "vscode", mono: "VS", name: "Visual Studio Code", note: "Code editor for day-to-day development." },
+      { id: "android-studio", mono: "AS", name: "Android Studio", note: "Used to build native Android apps." },
+      { id: "xcode", mono: "Xc", name: "Xcode", note: "Apple's development environment." }
+    ]
+  },
+
   pages: [
     { title: "Home", url: "index.html" },
     { title: "About", url: "about.html" },
     { title: "Academics", url: "academics.html" },
+    { title: "Skills", url: "skills.html" },
     { title: "Projects", url: "projects.html" },
     { title: "Contact", url: "contact.html" }
   ]
