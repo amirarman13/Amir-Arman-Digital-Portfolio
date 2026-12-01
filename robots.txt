@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://amirarman13.github.io/Amir-Arman-Digital-Portfolio/sitemap.xml
