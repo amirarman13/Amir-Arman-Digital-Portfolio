@@ -11,13 +11,12 @@ window.PORTFOLIO_DATA = {
     headline: "Bachelor of Computer Science (Software Development) with Honours · UTeM",
     subheadline: "Building Android mobile apps and full-stack Laravel web applications.",
     email: "armxnlee19@gmail.com",
-    phone: "0179599142",
     location: "Melaka, Malaysia",
     university: "Universiti Teknikal Malaysia Melaka (UTeM)",
     faculty: "Fakulti Teknologi Maklumat dan Komunikasi (FTMK)",
     internshipStatus: "Available for Internship",
-    github: "https://github.com/amirarman",
-    linkedin: "https://linkedin.com/in/amirarman",
+    github: "https://github.com/amirarman13",
+    linkedin: "https://www.linkedin.com/in/amir-arman-19281b29a",
     bio: "I am pursuing a Bachelor of Computer Science (Software Development) with Honours at UTeM, focused on practical software development across Android mobile apps and full-stack Laravel web systems. I enjoy turning real problems into clean, reliable, and user-friendly applications."
   },
 

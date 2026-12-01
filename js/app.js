@@ -41,7 +41,7 @@
     if (btn) btn.textContent = theme === "light" ? "☾ Dark" : "☀ Light";
   }
 
-  /* Copy Email & Phone */
+  /* Copy Email */
   window.copyEmail = function () {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(DATA.profile.email).then(() => {
@@ -49,16 +49,6 @@
       });
     } else {
       window.showToast(DATA.profile.email);
-    }
-  };
-
-  window.copyPhone = function () {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(DATA.profile.phone).then(() => {
-        window.showToast(`Copied ${DATA.profile.phone}`);
-      });
-    } else {
-      window.showToast(DATA.profile.phone);
     }
   };
 
@@ -108,6 +98,8 @@
           </div>
           <nav class="footer-nav" aria-label="Footer Navigation">
             ${DATA.pages.map(p => `<a href="${p.url}">${p.title}</a>`).join("")}
+            <a href="${DATA.profile.github}" target="_blank" rel="noopener">GitHub</a>
+            <a href="${DATA.profile.linkedin}" target="_blank" rel="noopener">LinkedIn</a>
             <a href="mailto:${DATA.profile.email}">${DATA.profile.email}</a>
           </nav>
         </div>
@@ -127,7 +119,7 @@
             <div class="card" style="padding:14px;">
               <h4 class="text-accent">Contact</h4>
               <p style="font-size:0.88rem;margin-top:6px;">${DATA.profile.email}</p>
-              <p style="font-size:0.88rem;margin-top:2px;">${DATA.profile.phone}</p>
+              <p style="font-size:0.88rem;margin-top:2px;"><a href="${DATA.profile.github}" target="_blank" rel="noopener">GitHub</a> · <a href="${DATA.profile.linkedin}" target="_blank" rel="noopener">LinkedIn</a></p>
               <p class="text-muted" style="font-size:0.84rem;margin-top:2px;">${DATA.profile.location}</p>
             </div>
             <div class="card" style="padding:14px;">

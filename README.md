@@ -11,7 +11,7 @@ A clean, simple 6-page personal portfolio built for internship and job applicati
 - `contact.html` — Contact details & internship inquiry form
 
 ## Customization
-Edit `js/data.js` to update your personal details, GPA, phone number, previous institution names, and project descriptions.
+Edit `js/data.js` to update your personal details, GPA, contact links, previous institution names, and project descriptions.
 
 ## Preview
 Open `index.html` in a browser or serve locally:
