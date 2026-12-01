@@ -29,13 +29,13 @@ window.PORTFOLIO_DATA = {
       status: "Current",
       gpa: "CGPA: 3.33 / 4.00",
       highlights: [
-        "Workshop I — C++ and MySQL gym management system with subscription and payment tracking",
-        "Workshop II (Bengkel 2) — Full-stack web application development with Laravel and MySQL",
+        "Workshop 1: LooksMax Gym Management System — C++ and MySQL system for member, subscription, and payment tracking",
+        "Workshop 2: AI-Powered Resource Sharing for Small and Medium Enterprise (SME) — Full-stack web application built with Laravel and MySQL",
         "Mobile Application Development — Native Android development in Kotlin and Java",
         "Intelligent Systems — AI matching and intelligent tutoring system project",
         "Software Engineering & Database Systems — System design, normalization, and team Git workflows"
       ],
-      courses: ["Mobile App Development", "Workshop I", "Workshop II (Bengkel 2)", "Database Systems", "Software Engineering", "Intelligent Systems"]
+      courses: ["Mobile App Development", "Workshop 1: LooksMax Gym Management System", "Workshop 2: AI-Powered Resource Sharing for SME", "Database Systems", "Software Engineering", "Intelligent Systems"]
     },
     {
       period: "2023 – 2024",
