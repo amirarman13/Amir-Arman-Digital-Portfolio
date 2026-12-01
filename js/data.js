@@ -132,11 +132,11 @@ window.PORTFOLIO_DATA = {
       role: "Full-Stack Developer",
       stack: ["Laravel / PHP", "Laravel Herd", "MySQL", "Blade / CSS"],
       summary: "A web-based, AI-powered resource-sharing platform designed to utilising digital tools to drive green technology adoption, energy efficiency, and operational cost reduction.",
-      details: "Built to replace manual record tracking with a structured web portal supporting user roles, validated forms, and clean database-backed tables.",
+      details: "A UTeM Workshop 2 team project that helps small and medium enterprises share resources through a web platform with AI support. The system focuses on green technology adoption, energy efficiency, and lower operational costs, and is built with Laravel and MySQL.",
       outcomes: [
-        "Role-based navigation and dashboard views",
-        "Server and client-side form validation",
-        "Tested locally using Laravel Herd and MySQL"
+        "Resource-sharing platform aimed at small and medium enterprises",
+        "AI-powered features supporting green technology adoption and energy efficiency",
+        "Built as a four-member team using Laravel, MySQL, and Git collaboration"
       ]
     },
     {
