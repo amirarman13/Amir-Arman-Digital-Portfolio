@@ -164,7 +164,7 @@ window.PORTFOLIO_DATA = {
       role: "Developer",
       stack: ["C++17", "MySQL", "MySQL Connector/C++", "CMake"],
       summary: "A console-based gym management system that tracks member information, subscription plans, subscription start and end dates, and payments.",
-      details: "Built for UTeM Workshop I to replace manual gym record keeping. It stores member and admin accounts in a MySQL database, records each subscription with its dates, payment status, and amount paid, and generates reports on income and expiring or expired memberships.",
+      details: "Built for UTeM Workshop 1 to replace manual gym record keeping. It stores member and admin accounts in a MySQL database, records each subscription with its dates, payment status, and amount paid, and generates reports on income and expiring or expired memberships.",
       outcomes: [
         "Admin login with member, category, and subscription management",
         "Subscription tracking with start date, end date, plan, and payment status",
