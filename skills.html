@@ -65,21 +65,9 @@
     (function () {
       const S = window.PORTFOLIO_DATA.skillsPage;
 
-      /* Shows assets/logos/<id>.svg when the file exists, otherwise a clean text mark. */
-      function logo(item) {
-        return `
-          <span class="skill-logo" aria-hidden="true">
-            <span class="skill-mono">${item.mono}</span>
-            <img src="assets/logos/${item.id}.svg" alt=""
-                 onload="this.parentNode.classList.add('has-img')"
-                 onerror="this.remove()" />
-          </span>`;
-      }
-
       function head(item, level) {
         return `
           <div class="skill-head">
-            ${logo(item)}
             <div>
               <div class="skill-name">${item.name}</div>
               ${level ? `<div class="skill-level">${level}</div>` : ""}

@@ -613,42 +613,6 @@ main {
   gap: 14px;
 }
 
-.skill-logo {
-  position: relative;
-  flex: 0 0 auto;
-  width: 52px;
-  height: 52px;
-  border-radius: 12px;
-  background: #ffffff;
-  border: 1px solid var(--border-subtle);
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-}
-
-.skill-logo img {
-  display: none;
-  width: 34px;
-  height: 34px;
-  object-fit: contain;
-}
-
-.skill-logo.has-img img {
-  display: block;
-}
-
-.skill-logo.has-img .skill-mono {
-  display: none;
-}
-
-.skill-mono {
-  font-family: var(--font-mono);
-  font-weight: 600;
-  font-size: 0.92rem;
-  color: #0a0a0a;
-  letter-spacing: -0.02em;
-}
-
 .skill-name {
   font-size: 1.05rem;
   font-weight: 600;
