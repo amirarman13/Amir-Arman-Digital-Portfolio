@@ -169,22 +169,6 @@ window.PORTFOLIO_DATA = {
         "Quick timetable and announcement lookup",
         "Clean semantic HTML and CSS structure"
       ]
-    },
-    {
-      id: "freelance-brand",
-      title: "Local Business Website & Booking Page",
-      category: "freelance",
-      categoryLabel: "Freelance",
-      year: "2025",
-      role: "Freelance Web Developer",
-      stack: ["HTML5", "CSS3", "JavaScript", "Responsive UI"],
-      summary: "A mobile-friendly landing page and inquiry/booking site designed for a local small business.",
-      details: "Focused on fast loading, clear service pricing, and a simple 3-field inquiry form tailored for mobile visitors.",
-      outcomes: [
-        "Mobile-first responsive service cards",
-        "Streamlined inquiry form",
-        "Fast, lightweight static deployment"
-      ]
     }
   ],
 
