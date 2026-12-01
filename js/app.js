@@ -76,7 +76,6 @@
       <header class="site-header">
         <div class="container header-inner">
           <a href="index.html" class="brand">
-            <span class="brand-mark">${DATA.profile.initials}</span>
             <span>${DATA.profile.shortName}</span>
           </a>
 
