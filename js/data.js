@@ -110,7 +110,6 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "bengkel2-workshop",
-      repo: "https://github.com/haikal-shah/workshop",
       title: "Workshop 2: AI-Powered Resource Sharing for Small and Medium Enterprise (SME)",
       category: "web",
       categoryLabel: "UTeM · Full-Stack Web",
