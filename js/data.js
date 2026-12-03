@@ -26,7 +26,7 @@ window.PORTFOLIO_DATA = {
       institution: "Universiti Teknikal Malaysia Melaka (UTeM)",
       program: "Bachelor of Computer Science (Software Development) with Honours",
       status: "Current",
-      gpa: "CGPA: 3.33 / 4.00",
+      gpa: "CGPA: 3.13 / 4.00",
       highlights: [
         "Workshop 1: LooksMax Gym Management System — C++ and MySQL system for member, subscription, and payment tracking",
         "Workshop 2: AI-Powered Resource Sharing for Small and Medium Enterprise (SME) — Full-stack web application built with Laravel and MySQL",
