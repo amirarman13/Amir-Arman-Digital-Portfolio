@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projects · Muhammad Amir Arman Bin Effendi (Amir Arman)</title>
-  <meta name="description" content="Projects by Muhammad Amir Arman Bin Effendi (Amir Arman): Android apps NoteKeeper and QuickTasks, the LooksMax Gym Management System, and an AI-powered resource sharing web platform for SMEs." />
+  <meta name="description" content="Projects by Muhammad Amir Arman Bin Effendi (Amir Arman): the NoteKeeper Android app, the Workshop 1 LooksMax Gym Management System, and the Workshop 2 AI-powered resource sharing web platform for SMEs." />
   <link rel="canonical" href="https://amirarman13.github.io/Amir-Arman-Digital-Portfolio/projects.html" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Projects · Muhammad Amir Arman Bin Effendi (Amir Arman)" />
-  <meta property="og:description" content="Projects by Muhammad Amir Arman Bin Effendi (Amir Arman): Android apps NoteKeeper and QuickTasks, the LooksMax Gym Management System, and an AI-powered resource sharing web platform for SMEs." />
+  <meta property="og:description" content="Projects by Muhammad Amir Arman Bin Effendi (Amir Arman): the NoteKeeper Android app, the Workshop 1 LooksMax Gym Management System, and the Workshop 2 AI-powered resource sharing web platform for SMEs." />
   <meta property="og:url" content="https://amirarman13.github.io/Amir-Arman-Digital-Portfolio/projects.html" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
@@ -18,7 +18,7 @@
       <div class="container">
         <span class="section-eyebrow">Work Produced</span>
         <h1>Projects</h1>
-        <p>Selected projects from my studies at UTeM and previous institutions.</p>
+        <p>Selected projects from my studies at UTeM.</p>
       </div>
     </section>
 
@@ -29,13 +29,12 @@
           <button class="tab-btn" data-filter="mobile">Mobile</button>
           <button class="tab-btn" data-filter="web">Web &amp; AI</button>
           <button class="tab-btn" data-filter="desktop">Desktop</button>
-          <button class="tab-btn" data-filter="previous">Previous</button>
         </div>
 
         <input type="search" id="projectSearch" class="input-field" style="width:240px;" placeholder="Search projects..." aria-label="Search projects" />
       </div>
 
-      <div class="grid-2" id="projectsContainer"></div>
+      <div class="grid-3" id="projectsContainer"></div>
     </section>
   </main>
 
@@ -71,6 +70,7 @@
         container.innerHTML = filtered.map(p => `
           <article class="card card-interactive" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
             <div>
+              ${p.image ? `<div class="project-media"><img src="${p.image}" alt="${p.imageAlt || p.title}" loading="lazy" /></div>` : ""}
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
                 <span class="badge">${p.categoryLabel}</span>
                 <span class="mono text-muted" style="font-size:0.78rem;">${p.year}</span>
@@ -82,7 +82,10 @@
               <div class="tag-list" style="margin-bottom:14px;">
                 ${p.stack.map(s => `<span class="tag">${s}</span>`).join("")}
               </div>
-              <button class="btn btn-secondary" style="width:100%;" onclick="openProjectModal('${p.id}')">View Project Details →</button>
+              <div class="card-actions">
+                <button class="btn btn-secondary" onclick="openProjectModal('${p.id}')">View Details →</button>
+                ${p.repo ? `<a class="btn btn-secondary" href="${p.repo}" target="_blank" rel="noopener" aria-label="${p.title} on GitHub">GitHub ↗</a>` : ""}
+              </div>
             </div>
           </article>
         `).join("");
@@ -100,14 +103,20 @@
             </div>
             <button class="icon-btn" onclick="closeProjectModal()" aria-label="Close">✕</button>
           </div>
-          <p class="text-muted" style="margin-top:16px;">${p.details}</p>
-          <div class="card" style="padding:14px;margin:16px 0;background:var(--bg-secondary);">
-            <h4 class="text-accent">Highlights</h4>
-            <ul style="padding-left:18px;margin-top:8px;color:var(--text-secondary);font-size:0.9rem;display:grid;gap:5px;">
-              ${p.outcomes.map(o => `<li>${o}</li>`).join("")}
-            </ul>
+          <div class="modal-body${p.image ? " has-media" : ""}">
+            <div>
+              <p class="text-muted" style="margin-top:16px;">${p.details}</p>
+              <div class="card" style="padding:14px;margin:16px 0;background:var(--bg-secondary);">
+                <h4 class="text-accent">Highlights</h4>
+                <ul style="padding-left:18px;margin-top:8px;color:var(--text-secondary);font-size:0.9rem;display:grid;gap:5px;">
+                  ${p.outcomes.map(o => `<li>${o}</li>`).join("")}
+                </ul>
+              </div>
+              <div class="tag-list">${p.stack.map(s => `<span class="tag">${s}</span>`).join("")}</div>
+              ${p.repo ? `<a class="btn btn-primary" href="${p.repo}" target="_blank" rel="noopener" style="margin-top:18px;">View on GitHub ↗</a>` : ""}
+            </div>
+            ${p.image ? `<figure class="modal-media"><img src="${p.image}" alt="${p.imageAlt || p.title}" /></figure>` : ""}
           </div>
-          <div class="tag-list">${p.stack.map(s => `<span class="tag">${s}</span>`).join("")}</div>
         `;
         document.getElementById("projectModalBackdrop").classList.add("open");
       };

@@ -22,7 +22,17 @@
       </div>
     </section>
 
-    <section class="section container">
+    <section class="section container skill-filter">
+      <div class="tab-group" id="skillFilters" role="group" aria-label="Filter skills">
+        <button class="tab-btn active" data-filter="all" aria-pressed="true">All</button>
+        <button class="tab-btn" data-filter="languages" aria-pressed="false">Languages</button>
+        <button class="tab-btn" data-filter="software" aria-pressed="false">Software</button>
+        <button class="tab-btn" data-filter="programming" aria-pressed="false">Programming</button>
+        <button class="tab-btn" data-filter="tools" aria-pressed="false">Tools</button>
+      </div>
+    </section>
+
+    <section class="section container" data-group="languages">
       <div class="section-header">
         <div>
           <span class="section-eyebrow">Communication</span>
@@ -32,7 +42,7 @@
       <div class="skill-group" id="languagesGrid"></div>
     </section>
 
-    <section class="section container">
+    <section class="section container" data-group="software">
       <div class="section-header">
         <div>
           <span class="section-eyebrow">Software Applications</span>
@@ -42,7 +52,7 @@
       <div class="skill-group" id="softwareGrid"></div>
     </section>
 
-    <section class="section container">
+    <section class="section container" data-group="programming">
       <div class="section-header">
         <div>
           <span class="section-eyebrow">Programming</span>
@@ -54,7 +64,7 @@
       <div class="skill-also" id="programmingAlso"></div>
     </section>
 
-    <section class="section container">
+    <section class="section container" data-group="tools">
       <div class="section-header">
         <div>
           <span class="section-eyebrow">Development</span>
@@ -72,6 +82,24 @@
   <script>
     (function () {
       const S = window.PORTFOLIO_DATA.skillsPage;
+
+      /* Filter tabs: show one group or all, remembered in the URL hash (e.g. skills.html#tools) */
+      const tabs = document.querySelectorAll("#skillFilters .tab-btn");
+      const groups = document.querySelectorAll("[data-group]");
+      function setFilter(f) {
+        if (![...tabs].some(t => t.dataset.filter === f)) f = "all";
+        tabs.forEach(t => {
+          const on = t.dataset.filter === f;
+          t.classList.toggle("active", on);
+          t.setAttribute("aria-pressed", String(on));
+        });
+        groups.forEach(g => { g.hidden = f !== "all" && g.dataset.group !== f; });
+      }
+      tabs.forEach(t => t.addEventListener("click", () => {
+        setFilter(t.dataset.filter);
+        try { history.replaceState(null, "", t.dataset.filter === "all" ? location.pathname : "#" + t.dataset.filter); } catch (e) {}
+      }));
+      setFilter(location.hash.replace("#", "") || "all");
 
       function head(item, level) {
         return `

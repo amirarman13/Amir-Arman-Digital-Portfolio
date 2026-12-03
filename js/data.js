@@ -31,7 +31,6 @@ window.PORTFOLIO_DATA = {
         "Workshop 1: LooksMax Gym Management System — C++ and MySQL system for member, subscription, and payment tracking",
         "Workshop 2: AI-Powered Resource Sharing for Small and Medium Enterprise (SME) — Full-stack web application built with Laravel and MySQL",
         "Mobile Application Development — Native Android development in Kotlin and Java",
-        "Intelligent Systems — AI matching and intelligent tutoring system project",
         "Software Engineering & Database Systems — System design, normalization, and team Git workflows"
       ],
       courses: ["Mobile App Development", "Workshop 1: LooksMax Gym Management System", "Workshop 2: AI-Powered Resource Sharing for SME", "Database Systems", "Software Engineering", "Intelligent Systems"]
@@ -92,6 +91,8 @@ window.PORTFOLIO_DATA = {
   projects: [
     {
       id: "notekeeper",
+      image: "assets/projects/notekeeper.png",
+      imageAlt: "NoteKeeper app screen with a title field, a notes field and a Save button",
       title: "NoteKeeper",
       category: "mobile",
       categoryLabel: "UTeM · Android",
@@ -107,30 +108,15 @@ window.PORTFOLIO_DATA = {
       ]
     },
     {
-      id: "quicktasks",
-      title: "QuickTasks",
-      category: "mobile",
-      categoryLabel: "UTeM · Android",
-      year: "2026",
-      role: "Android Developer",
-      stack: ["Android Studio", "RecyclerView", "Java / Kotlin", "State Persistence"],
-      summary: "An Android task and deadline tracker built to keep daily assignments and lab submissions organized.",
-      details: "Built around simple task prioritization so users can quickly see what is due today, mark tasks complete, and clear finished items.",
-      outcomes: [
-        "Clear priority grouping for daily tasks",
-        "Simple toggle completion and confirmation prompts",
-        "Responsive layout across Android screen sizes"
-      ]
-    },
-    {
       id: "bengkel2-workshop",
+      repo: "https://github.com/haikal-shah/workshop",
       title: "Workshop 2: AI-Powered Resource Sharing for Small and Medium Enterprise (SME)",
       category: "web",
       categoryLabel: "UTeM · Full-Stack Web",
       year: "2026",
       role: "Full-Stack Developer",
       stack: ["Laravel / PHP", "Laravel Herd", "MySQL", "Blade / CSS"],
-      summary: "A web-based, AI-powered resource-sharing platform designed to utilising digital tools to drive green technology adoption, energy efficiency, and operational cost reduction.",
+      summary: "A web-based, AI-powered resource-sharing platform designed to utilise digital tools to drive green technology adoption, energy efficiency, and operational cost reduction.",
       details: "A UTeM Workshop 2 team project that helps small and medium enterprises share resources through a web platform with AI support. The system focuses on green technology adoption, energy efficiency, and lower operational costs, and is built with Laravel and MySQL.",
       outcomes: [
         "Resource-sharing platform aimed at small and medium enterprises",
@@ -139,23 +125,8 @@ window.PORTFOLIO_DATA = {
       ]
     },
     {
-      id: "its-ai-match",
-      title: "Project ITS & AI Match",
-      category: "web",
-      categoryLabel: "UTeM · Intelligent Systems",
-      year: "2026",
-      role: "Developer & Designer",
-      stack: ["Intelligent Systems", "Matching Logic", "Web UI", "Data Display"],
-      summary: "An Intelligent Tutoring and AI matching prototype that surfaces clear match scores and learning recommendations.",
-      details: "Focused on presenting recommendation results transparently so users can understand how matches are scored and take action quickly.",
-      outcomes: [
-        "Clear match breakdown cards",
-        "Structured user flow from input to recommendation",
-        "Documented system architecture"
-      ]
-    },
-    {
       id: "looksmax-gym",
+      repo: "https://github.com/amirarman13/LooksMaxGym",
       title: "Workshop 1: LooksMax Gym Management System",
       category: "desktop",
       categoryLabel: "UTeM · Desktop & Database",
@@ -169,22 +140,6 @@ window.PORTFOLIO_DATA = {
         "Subscription tracking with start date, end date, plan, and payment status",
         "Reports for total income and expiring or expired members",
         "Automatic database migration and initial data seeding"
-      ]
-    },
-    {
-      id: "prev-capstone",
-      title: "Student Timetable & Resource Portal",
-      category: "previous",
-      categoryLabel: "Previous Institution",
-      year: "2024",
-      role: "Student Lead",
-      stack: ["HTML5", "CSS3", "JavaScript", "SQL"],
-      summary: "A centralized student portal concept combining lecture schedules, announcements, and study links in one place.",
-      details: "Created during pre-university studies to help classmates find schedules and course links without digging through chat history.",
-      outcomes: [
-        "Responsive layout for desktop and mobile",
-        "Quick timetable and announcement lookup",
-        "Clean semantic HTML and CSS structure"
       ]
     }
   ],

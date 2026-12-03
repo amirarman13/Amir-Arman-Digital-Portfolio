@@ -7,7 +7,7 @@ A clean, simple 6-page personal portfolio built for internship and job applicati
 - `about.html` — Personal profile & qualities
 - `academics.html` — Education history & technical skills
 - `skills.html` — Languages, software, programming languages & tools
-- `projects.html` — UTeM (mobile, web, desktop) & previous institution projects
+- `projects.html` — UTeM mobile, web & desktop projects
 - `contact.html` — Contact details & internship inquiry form
 
 ## Customization

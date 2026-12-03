@@ -40,7 +40,7 @@
           <span class="badge" style="margin-bottom:14px;"><span class="pulse-dot"></span> Open for Internship</span>
           <h1>Hi, I'm <span class="text-accent">Muhammad Amir Arman Bin Effendi</span>.</h1>
           <p class="text-muted" style="font-size:1.08rem;margin-top:14px;max-width:56ch;">
-            I'm <strong>Amir Arman</strong>, a <strong>Bachelor of Computer Science (Software Development) with Honours</strong> student at <strong>Universiti Teknikal Malaysia Melaka (UTeM)</strong>. I build Android mobile applications and full-stack Laravel web systems, and I'm looking for an internship where I can contribute to real software teams.
+            I go by <strong>Amir Arman</strong>. I'm a <strong>Bachelor of Computer Science (Software Development) with Honours</strong> student at <strong>Universiti Teknikal Malaysia Melaka (UTeM)</strong>. I build Android mobile applications and full-stack Laravel web systems, and I'm looking for an internship where I can contribute to real software teams.
           </p>
 
           <div class="hero-cta-row">
@@ -52,8 +52,7 @@
 
         <div class="card" style="text-align:center;padding:28px;">
           <img id="homeAvatar" src="assets/profile.jpg" alt="Amir Arman" style="width:140px;height:140px;margin:0 auto 16px;border-radius:18px;object-fit:cover;object-position:top center;background:#ffffff;" />
-          <h3>Muhammad Amir Arman Bin Effendi</h3>
-          <p class="text-muted" style="font-size:0.9rem;margin-top:4px;">Bachelor of Computer Science (Software Development) with Honours · UTeM</p>
+          <p class="text-muted" style="font-size:0.9rem;">UTeM · Melaka, Malaysia</p>
           <p class="mono text-accent" style="font-size:0.82rem;margin-top:8px;">armxnlee19@gmail.com</p>
           <p class="mono" style="font-size:0.82rem;margin-top:6px;"><a href="https://github.com/amirarman13" target="_blank" rel="noopener">GitHub</a> <span class="text-muted">·</span> <a href="https://www.linkedin.com/in/amir-arman-19281b29a" target="_blank" rel="noopener">LinkedIn</a></p>
           <div class="tag-list" style="justify-content:center;margin-top:16px;">
@@ -116,6 +115,7 @@
       document.getElementById("featuredProjectsGrid").innerHTML = featured.map(p => `
         <article class="card card-interactive" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
           <div>
+            ${p.image ? `<div class="project-media"><img src="${p.image}" alt="${p.imageAlt || p.title}" loading="lazy" /></div>` : ""}
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
               <span class="badge">${p.categoryLabel}</span>
               <span class="mono text-muted" style="font-size:0.78rem;">${p.year}</span>
