@@ -91,6 +91,7 @@ window.PORTFOLIO_DATA = {
   projects: [
     {
       id: "notekeeper",
+      repo: "https://github.com/amirarman13/NoteKeeper",
       image: "assets/projects/notekeeper.png",
       imageAlt: "NoteKeeper app screen with a title field, a notes field and a Save button",
       title: "NoteKeeper",
